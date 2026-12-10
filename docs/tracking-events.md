@@ -4,7 +4,8 @@ Every page pushes these events to `window.dataLayer` when GTM is installed. Noth
 
 | Event | When it fires | Extra fields |
 |---|---|---|
-| `phone_click` | Someone taps a phone number or "Call or text" | `location` (which button, e.g. `hero`, `footer`, `ad-head`) |
+| `text_open` | Someone taps "Text us" and the form opens | `location` (which button, e.g. `dock`, `float`, `g-hero`) |
+| `text_request` | The "Text us" form is sent (name, mobile, reason) | `reason`, `location` |
 | `book_step` | Each step of the booking page | `step` (1 to 4) |
 | `book_complete` | Booking confirmed | `service`, `patient` (new or existing), `pay` (insurance, CDCP, self-pay) |
 | `form_submit` | Contact or careers form sent | `form` (`contact`, `careers`) |

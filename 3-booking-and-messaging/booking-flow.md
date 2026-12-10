@@ -21,4 +21,4 @@ The booking page (`1-website/book/`) has four steps: service, new or existing pa
 
 ## Phone and text entry points
 
-Every call button dials straight away. **Text us** opens a small menu: **Call now**, **Text**, or **Text me instead** (the patient leaves a number and the assistant texts first). The bar at the bottom of the screen on phones keeps one-tap Call for people in a hurry.
+Every call button dials straight away. **Text us** opens a short form: **name**, **mobile number** and the **reason for the text** (book a visit, tooth pain or emergency, insurance or CDCP, a question about a treatment, change or cancel a visit, something else). It goes to Go High Level and the assistant or the team texts first. The site never opens the phone's messages app. The bar at the bottom of the screen on phones keeps one-tap Call for people in a hurry.

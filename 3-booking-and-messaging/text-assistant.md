@@ -1,6 +1,6 @@
 # Text assistant script
 
-Fernwood doesn't offer WhatsApp (Heath, 10 Dec 2026). The assistant answers texts to the clinic number through GHL.
+Fernwood doesn't offer WhatsApp (Heath, 10 Dec 2026). On the website, "Text us" is a short form (name, mobile number and the reason for the text). It goes to GHL, and the assistant starts the conversation with the reason the patient picked.
 
 Draft for Dr. Sam and the PCC team to approve.
 

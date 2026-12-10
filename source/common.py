@@ -119,17 +119,24 @@ def dock():
             f'<a class="btn go" href="book.html" data-cta="book" data-loc="dock">{CTA}</a></div>'
             f'<div class="ask"><button data-contact="text" data-loc="float">{ic("msg")}Text us</button></div>')
 
+TEXT_REASONS = ["Book a visit", "Tooth pain or emergency", "Insurance or CDCP", "A question about a treatment", "Change or cancel a visit", "Something else"]
+
 def sheet():
-    body = urllib.parse.quote("Hi Fernwood, I'd like to book a visit.")
+    """The "Text us" pop-up (Heath, 10 Dec): a simple form with name, mobile number and the reason. The team texts back from GHL."""
+    opts = "".join(f"<option>{r}</option>" for r in TEXT_REASONS)
     return (f'<dialog class="sheet" id="contact-sheet" aria-labelledby="cs-t"><div class="in">'
             f'<button class="x" data-close aria-label="Close">×</button>'
-            f'<h3 id="cs-t">Call or text Fernwood</h3><p class="status" data-status>Open hours</p>'
-            f'<a class="opt main" href="tel:{C["telh"]}" data-cta="call" data-loc="sheet"><span class="oi">{ic("phone")}</span><span><b>Call now</b><small>{C["tel"]} · a team member answers</small></span></a>'
-            f'<a class="opt" href="sms:{C["telh"]}?&body={body}" data-cta="sms" data-loc="sheet" data-focus-text><span class="oi">{ic("msg")}</span><span><b>Text us</b><small>Our assistant replies in seconds, any time</small></span></a>' +
-            f'<button class="opt" data-callback><span class="oi">{ic("bolt")}</span><span><b>Text me instead</b><small>Leave your number and we text you first</small></span></button>'
-            f'<form class="cb" novalidate><label for="cb-num"><b>Your mobile number</b></label><input id="cb-num" type="tel" inputmode="tel" autocomplete="tel" placeholder="(905) 555-0123"><button class="btn go sm" type="submit">Text me</button><p class="fine" style="font-size:13px">{SMS_CONSENT}</p><p class="cb-out demo" hidden></p></form>'
-            f'<p class="num">Phone: <b>{C["tel"]}</b> · {C["email"]}</p>'
-            f'<p class="demo">Draft: links work on the live site. The assistant replies come from the AI agent connected to Go High Level.</p>'
+            f'<h3 id="cs-t">Text us</h3><p class="sub">Leave your name and number and we text you back, usually within minutes during office hours.</p>'
+            f'<form class="tx" data-text-form novalidate>'
+            f'<label for="tx-name">Your name</label><input id="tx-name" name="name" autocomplete="name" required>'
+            f'<label for="tx-tel">Mobile number</label><input id="tx-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(905) 555-0123" required>'
+            f'<label for="tx-why">Reason for the text</label><select id="tx-why" name="reason" required><option value="">Choose one</option>{opts}</select>'
+            f'<p class="err" role="alert" hidden></p>'
+            f'<button class="btn go" type="submit">{ic("msg")}Text me</button>'
+            f'<p class="fine">{SMS_CONSENT}</p></form>'
+            f'<div class="tx-done" tabindex="-1" hidden><b class="tx-thanks">Thanks! We\'ll text you shortly.</b>'
+            f'<p class="demo">Demo only. On the live site this goes to Go High Level and the team texts you back.</p></div>'
+            f'<p class="num">Prefer to call? <a href="tel:{C["telh"]}" data-cta="call" data-loc="sheet">Call {C["tel"]}</a></p>'
             f'</div></dialog>')
 
 def ask_block(topic, loc):

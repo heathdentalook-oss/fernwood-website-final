@@ -611,3 +611,16 @@ a.chip:hover{background:var(--fern-tint)}
   .phero.emerg::after{background:linear-gradient(180deg,rgba(84,26,16,0) 0,rgba(84,26,16,0) 170px,#5A1F14 260px)}
   .phero:not(.plain) .w{padding-top:8px}
 }
+
+/* "Text us" pop-up form (Heath, 10 Dec) */
+.sheet .sub{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.sheet .tx{display:grid;gap:6px}
+.sheet .tx label{font-size:15px;font-weight:600;margin-top:6px}
+.sheet .tx input,.sheet .tx select{font:inherit;font-size:17px;padding:12px 14px;border:1px solid #B9C0CC;border-radius:12px;background:#fff;color:var(--navy);min-height:50px;width:100%}
+.sheet .tx input:focus,.sheet .tx select:focus{outline:3px solid var(--fern-tint);border-color:var(--fern)}
+.sheet .tx .btn{margin-top:10px;justify-content:center;width:100%}
+.sheet .tx .fine{font-size:13px;color:var(--muted);margin:4px 0 0}
+.sheet .err{color:#B3261E;font-size:14px;font-weight:600;margin:4px 0 0}
+.sheet .tx-done{background:var(--fern-tint);border-radius:16px;padding:16px;display:grid;gap:6px}
+.sheet .tx-done[hidden],.sheet .tx[hidden]{display:none}
+.sheet .num a{color:var(--navy);font-weight:700}

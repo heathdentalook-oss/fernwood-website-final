@@ -24,7 +24,7 @@ From Dr. Sam's design standard, Israa's two review rounds (25 and 27 Nov 2026), 
 ## Links and calls to action
 - Everything clickable goes somewhere: phone, booking, map, address, email.
 - One booking wording everywhere (`CTA`): "Request Appointment" while booking goes through a request form (Marwan, 9 Dec); "Book Online" only with a real online booking tool. Main button: Request Appointment (orange). Second: Call, with the number visible.
-- Every call button and phone number dials straight away: one click (Marwan, 9 Dec). "Text us" opens the pop-up with Call, Text and "Text me instead". No WhatsApp: Fernwood doesn't offer it (Heath, 10 Dec).
+- Every call button and phone number dials straight away: one click (Marwan, 9 Dec). "Text us" opens a simple form: name, mobile number and the reason for the text (Heath, 10 Dec), on the website and the ad pages. No sms: links. No WhatsApp: Fernwood doesn't offer it (Heath, 10 Dec).
 - Everything that names a page links to it: hours go to the hours section, Direct billing to Insurance, CDCP to CDCP, each first-visit step to its page. Link labels match their page ("About us" goes to About us).
 - Every form that takes a phone number carries the SMS consent line (`SMS_CONSENT`); the privacy policy keeps its "Text messages (SMS)" section for A2P number verification.
 - Every page has the favicon (the emblem).

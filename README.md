@@ -1,4 +1,4 @@
-# Fernwood Family Dentistry website: final files (10 December 2026)
+# Fernwood Family Dentistry website: final files (updated 10 December 2026)
 
 This is the finished Fernwood website, ready for the developer.
 

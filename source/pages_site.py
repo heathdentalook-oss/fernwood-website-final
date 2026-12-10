@@ -55,7 +55,7 @@ def home():
             f'{note("Video moved out of the hero so the page loads fast (Israa). The hero is one compressed photo.")}</div></div></section>')
     info = (f'<div class="info"><div class="w"><div>'
             f'<a class="cell late" href="#visit" data-cta="hours" data-loc="info"><small>Open late {LATE_DAY}s</small><b>Until {LATE_CLOSE}</b><span>{HOURS_SHORT} · All hours ↓</span></a>'
-            f'<div class="cell"><small>Same-day emergencies</small><b><a href="tel:{C["telh"]}" data-cta="call" data-loc="info">Call {C["tel"]}</a></b><span><a href="sms:{C["telh"]}" data-cta="sms" data-loc="info">or text us</a></span><a class="status" href="#visit" data-status>Open hours</a></div>'
+            f'<div class="cell"><small>Same-day emergencies</small><b><a href="tel:{C["telh"]}" data-cta="call" data-loc="info">Call {C["tel"]}</a></b><span><a href="#contact-sheet" data-contact="text" data-loc="info">or text us</a></span><a class="status" href="#visit" data-status>Open hours</a></div>'
             f'<div class="cell"><small>Insurance</small><b><a href="insurance.html">Direct billing</a> &amp; <a href="cdcp.html">CDCP</a></b><span>We send the claim for you</span></div>'
             f'<div class="cell"><a class="btn go" href="book.html" data-cta="book" data-loc="info">{CTA}</a></div></div></div></div>')
     same = (f'<section class="sec" id="about"><div class="w split"><div class="collage">'
@@ -222,11 +222,11 @@ def cdcp():
 
 def contact():
     body = phero("Contact us", "Call, text <em>or drop by</em>", "We answer texts in minutes, and you can always talk to a person during office hours.", [("Contact", None)], plain=True, btns=False)
-    ways = [("phone", "Call", C["tel"], "tel"), ("msg", "Text", "Replies in seconds, any time", "text")] + [("mail", "Email", C["email"], None)]
+    ways = [("phone", "Call", C["tel"], "tel"), ("msg", "Text us", "Leave your name, number and the reason, and we text you back", "text")] + [("mail", "Email", C["email"], None)]
     cards = ""
     for i, t, d, mode in ways:
         if mode == "tel": cards += f'<a class="card pad" href="tel:{C["telh"]}" data-cta="call" data-loc="contact-call"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></a>'
-        elif mode: cards += f'<button class="card pad" style="text-align:left;font:inherit;cursor:pointer" data-contact="{mode}" data-loc="contact-{t.lower()}"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></button>'
+        elif mode: cards += f'<button class="card pad" style="text-align:left;font:inherit;cursor:pointer" data-contact="{mode}" data-loc="contact-{t.split()[0].lower()}"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></button>'
         else: cards += f'<a class="card pad" href="mailto:{C["email"]}"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></a>'
     body += f'<section class="sec"><div class="w stack"><div class="ways">{cards}</div></div></section>'
     body += (f'<section class="sec white"><div class="w split top"><form class="form" data-demo="contact" novalidate><h3>Send us a message</h3>'

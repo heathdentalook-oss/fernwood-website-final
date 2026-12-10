@@ -18,7 +18,7 @@ Heath built the pages. These are the pieces the team connects before and at laun
 | Point the Google Ads campaigns at the `lp/google/` pages, with the Patient Prism number on them, since calls are their main conversion | Muhannad |
 | Test the `lp/meta/` pages against Meta instant forms; compare booked appointments, not cost per lead | Muhannad |
 
-| GHL forms for the "Ask a question" box on service pages and the "Text me instead" callback in the contact pop-up | Israa, Marwan |
+| GHL forms for the "Ask a question" box on service pages and the "Text us" form (name, mobile, reason) in the pop-up | Israa, Marwan |
 | Verify the GHL texting number (A2P) using the privacy policy's "Text messages (SMS)" section; every phone form carries the SMS consent line | Marwan, Muhannad |
 | SEO check by Nabeel on the test site before launch, and a validation check after it goes live | Nabeel |
 
@@ -50,3 +50,4 @@ Heath built the pages. These are the pieces the team connects before and at laun
 - Everything public lives in `1-website/`, with the ad pages in `1-website/lp/`, and every commit includes the rebuilt pages (Israa, 30 Nov).
 - All of Israa's notes from 25 and 27 Nov, Christine's photo request and Dr. Sam's 25 Nov notes are built in.
 - Ad pages brought in line with Marwan's review (10 Dec): "Request" wording, number in the phone header, clickable rating, billing, CDCP, open-now status and steps, and the photo above the text on phones.
+- "Text us" is a simple form everywhere (10 Dec): name, mobile number and the reason for the text. Connect it to GHL with the other forms; it pushes `text_request`.

@@ -39,16 +39,24 @@ const st=status();
 $$('[data-status]').forEach(el=>{el.textContent=st.text;el.classList.toggle('open',st.open)});
 const today=torontoNow().d;$$('table.hours tr[data-d]').forEach(tr=>{if(+tr.dataset.d===today)tr.classList.add('today')});
 
-/* call-or-text sheet */
+/* "Text us" pop-up: a simple form with name, mobile number and the reason (Heath, 10 Dec) */
 const dlg=$('#contact-sheet');
 if(dlg){
-  $$('[data-contact]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const mode=b.dataset.contact;$$('.cb',dlg).forEach(x=>x.classList.remove('on'));if(mode==='text'){const t=$('[data-focus-text]',dlg);t&&t.focus()}if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');if(window.dataLayer)dataLayer.push({event:'phone_click',location:b.dataset.loc||''})}));
+  const tf=$('[data-text-form]',dlg),done=$('.tx-done',dlg),err=$('.err',dlg);let from='';
+  $$('[data-contact]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();from=b.dataset.loc||'';if(tf){tf.hidden=false;if(done)done.hidden=true;if(err)err.hidden=true}
+    if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+    if(tf&&matchMedia('(hover:hover)').matches){const n=$('#tx-name',dlg);n&&n.focus()}
+    if(window.dataLayer)dataLayer.push({event:'text_open',location:from})}));
   $$('[data-close]',dlg).forEach(b=>b.addEventListener('click',()=>dlg.close()));
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-  const cbBtn=$('[data-callback]',dlg),cb=$('.cb',dlg);
-  if(cbBtn&&cb)cbBtn.addEventListener('click',()=>{cb.classList.toggle('on');const i=$('input',cb);i&&i.focus()});
-  const cbForm=$('.cb',dlg);
-  if(cbForm)cbForm.addEventListener('submit',e=>{e.preventDefault();const out=$('.cb-out',dlg);if(out){out.hidden=false;out.textContent='Demo only. On the live site the Fernwood assistant would text this number within a minute: "Hi, this is Fernwood Family Dentistry. How can we help today? Reply here, or tap to call us."'}});
+  if(tf)tf.addEventListener('submit',e=>{e.preventDefault();
+    const name=$('#tx-name',dlg).value.trim(),tel=$('#tx-tel',dlg).value.replace(/\D/g,''),why=$('#tx-why',dlg).value;
+    const okTel=tel.length===10||(tel.length===11&&tel[0]==='1');
+    const msg=!name?'Please add your name.':!okTel?'Please add a 10-digit mobile number.':!why?'Please choose the reason for the text.':'';
+    if(msg){err.textContent=msg;err.hidden=false;(!name?$('#tx-name',dlg):!okTel?$('#tx-tel',dlg):$('#tx-why',dlg)).focus();return}
+    err.hidden=true;tf.hidden=true;const t=$('.tx-thanks',dlg);if(t)t.textContent='Thanks, '+name.split(' ')[0]+'! We\'ll text you shortly.';
+    if(done){done.hidden=false;done.focus()}
+    if(window.dataLayer)dataLayer.push({event:'text_request',reason:why,location:from})});
 }
 
 /* count-up numbers: the real value stays in the page; it drops to 0 just before it scrolls into view, then counts up */
