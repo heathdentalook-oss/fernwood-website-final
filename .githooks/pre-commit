@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stops a commit when source/ changed without a rebuild, or the rebuilt pages aren't staged.
+# SiteGround serves 1-website/ from GitHub and never runs the build.
+# Turn on once per clone:  git config core.hooksPath .githooks
+exec python3 source/stamp.py --verify

@@ -1,0 +1,93 @@
+/* Fernwood v5 shared script: preview tools, menus, call-or-text sheet, open-now status, count-up, lazy video, demo forms. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* preview bar: desktop / phone frame, build notes */
+const stage=$('.stage');
+function setView(v){if(!stage)return;stage.classList.toggle('phone',v==='phone');$$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));store.set('fw5-view',v)}
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+if(store.get('fw5-view')==='phone'&&window.innerWidth>700)setView('phone');
+const nb=$('#pv-notes');
+function setNotes(on){document.body.classList.toggle('notes-on',on);if(nb)nb.setAttribute('aria-pressed',String(on));store.set('fw5-notes',on?'1':'0')}
+if(nb){nb.addEventListener('click',()=>setNotes(!document.body.classList.contains('notes-on')));if(store.get('fw5-notes')==='1')setNotes(true)}
+
+/* menus */
+const burger=$('.burger'),mnav=$('.mnav');
+if(burger&&mnav)burger.addEventListener('click',()=>{const o=!mnav.classList.contains('open');mnav.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o))});
+// Menus: open on hover, stay open 350 ms after the pointer leaves so slow or diagonal moves don't lose them,
+// and only one menu at a time (Marwan and Heath, 9 Dec). Touch: tap to toggle.
+const DDS=$$('.nav .dd'),canHover=matchMedia('(hover:hover)').matches;
+const setOpen=(dd,o)=>{dd.classList.toggle('open',o);dd.firstElementChild.setAttribute('aria-expanded',String(o))};
+const closeOthers=keep=>DDS.forEach(d=>{if(d!==keep){clearTimeout(d._t);setOpen(d,false)}});
+DDS.forEach(dd=>{
+ dd.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(dd._t);const a=document.activeElement;if(a&&a.closest&&a.closest('.nav .dd')&&!dd.contains(a))a.blur();closeOthers(dd);setOpen(dd,true)});
+ dd.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;clearTimeout(dd._t);dd._t=setTimeout(()=>{setOpen(dd,false);const a=document.activeElement;if(a&&dd.contains(a))a.blur()},350)});
+ dd.firstElementChild.addEventListener('click',e=>{const o=canHover?true:!dd.classList.contains('open');closeOthers(dd);setOpen(dd,o);e.stopPropagation()});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav .dd'))$$('.nav .dd').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.nav .dd').forEach(d=>d.classList.remove('open'))});
+
+/* opening hours in Toronto time */
+const HOURS=window.FW_HOURS||{}; // set in each page's head from OPEN in content.py // minutes from midnight
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function fmt(m){let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mm?':'+String(mm).padStart(2,'0'):'')+' '+ap}
+function torontoNow(){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Toronto',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value;const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));return{d:wd,m:(parseInt(g('hour'),10)%24)*60+parseInt(g('minute'),10)}}catch(e){const n=new Date();return{d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}}
+function status(){const n=torontoNow(),h=HOURS[n.d];if(h&&n.m>=h[0]&&n.m<h[1])return{open:true,text:'Open now · until '+fmt(h[1])};for(let i=0;i<8;i++){const d=(n.d+i)%7,hh=HOURS[d];if(!hh)continue;if(i===0&&n.m>=hh[0])continue;return{open:false,text:'Closed now · opens '+(i===0?'today':i===1?'tomorrow':DN[d])+' at '+fmt(hh[0])}}return{open:false,text:'Closed now'}}
+const st=status();
+$$('[data-status]').forEach(el=>{el.textContent=st.text;el.classList.toggle('open',st.open)});
+const today=torontoNow().d;$$('table.hours tr[data-d]').forEach(tr=>{if(+tr.dataset.d===today)tr.classList.add('today')});
+
+/* call-or-text sheet */
+const dlg=$('#contact-sheet');
+if(dlg){
+  $$('[data-contact]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const mode=b.dataset.contact;$$('.cb',dlg).forEach(x=>x.classList.remove('on'));if(mode==='text'){const t=$('[data-focus-text]',dlg);t&&t.focus()}if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');if(window.dataLayer)dataLayer.push({event:'phone_click',location:b.dataset.loc||''})}));
+  $$('[data-close]',dlg).forEach(b=>b.addEventListener('click',()=>dlg.close()));
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  const cbBtn=$('[data-callback]',dlg),cb=$('.cb',dlg);
+  if(cbBtn&&cb)cbBtn.addEventListener('click',()=>{cb.classList.toggle('on');const i=$('input',cb);i&&i.focus()});
+  const cbForm=$('.cb',dlg);
+  if(cbForm)cbForm.addEventListener('submit',e=>{e.preventDefault();const out=$('.cb-out',dlg);if(out){out.hidden=false;out.textContent='Demo only. On the live site the Fernwood assistant would text this number within a minute: "Hi, this is Fernwood Family Dentistry. How can we help today? Reply here, or tap to call us."'}});
+}
+
+/* count-up numbers: the real value stays in the page; it drops to 0 just before it scrolls into view, then counts up */
+const counters=$$('[data-count]');
+if(counters.length&&'IntersectionObserver' in window&&!reduce){
+  const run=el=>{const to=parseFloat(el.dataset.count),dec=(el.dataset.count.split('.')[1]||'').length,suf=el.dataset.suffix||'';const t0=performance.now(),dur=1400;
+    function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)};
+  const show=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){show.unobserve(en.target);run(en.target)}}),{threshold:.6});
+  const prep=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){prep.unobserve(en.target);const r=en.target.getBoundingClientRect();if(r.top>window.innerHeight*.9||r.bottom<0)en.target.textContent='0'+(en.target.dataset.suffix||'');show.observe(en.target)}}),{rootMargin:'0px 0px 300px 0px'});
+  counters.forEach(el=>prep.observe(el));
+}
+
+/* videos play only while visible; reduced motion shows a play button */
+const vids=$$('video[data-auto]');
+vids.forEach(v=>{v.muted=true;v.playsInline=true});
+if(reduce){vids.forEach(v=>{const p=v.parentElement;p.classList.add('rm');const b=p.querySelector('.vplay');b&&b.addEventListener('click',()=>{v.play();b.remove()})})}
+else if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(v.preload==='none')v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.25});vids.forEach(v=>vo.observe(v))}
+$$('[data-play]').forEach(b=>b.addEventListener('click',()=>{const v=document.getElementById(b.dataset.play);if(!v)return;if(v.paused){v.play();b.textContent='Pause'}else{v.pause();b.textContent='Play'}}));
+
+/* demo forms */
+$$('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');if(o){o.hidden=false;o.focus&&o.focus()}if(window.dataLayer)dataLayer.push({event:'form_submit',form:f.dataset.demo})}));
+
+/* table of contents highlight */
+const toc=$$('.toc a');
+if(toc.length&&'IntersectionObserver' in window){const map=new Map(toc.map(a=>[a.getAttribute('href').slice(1),a]));const to=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){toc.forEach(a=>a.classList.remove('on'));const a=map.get(en.target.id);a&&a.classList.add('on')}}),{rootMargin:'-30% 0px -60% 0px'});map.forEach((a,id)=>{const s=document.getElementById(id);s&&to.observe(s)})}
+
+/* emergency symptom chooser */
+const sym=$('.sym');
+if(sym){const bs=$$('.opts button',sym),ps=$$('.panel',sym);bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ps.forEach(p=>p.hidden=p.id!==b.dataset.for)}))}
+
+/* whitening shade illustration */
+const sh=$('#shade-range');
+if(sh){const lab=$('#shade-label'),fill=$('#tooth-fill');const cols=['#D9C08A','#DEC796','#E2CEA2','#E6D4AE','#EADBBA','#EEE1C6','#F1E7D1','#F4ECDB','#F7F1E6','#FAF6EF'];
+  function upd(){const v=+sh.value;fill.setAttribute('fill',cols[v]);lab.textContent=v===0?'Before: natural shade':'About '+v+' shade'+(v>1?'s':'')+' lighter'}sh.addEventListener('input',upd);upd()}
+
+/* countdown to a date (whitening offer) */
+$$('[data-until]').forEach(el=>{const end=new Date(el.dataset.until).getTime();const parts=$$('b',el);function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);[d,h,m].forEach((v,i)=>{if(parts[i])parts[i].textContent=String(v).padStart(2,'0')})}tick();setInterval(tick,30000)});
+
+/* implant self-check quiz */
+const quiz=$('#quiz');
+if(quiz){quiz.addEventListener('change',()=>{const a=$$('input:checked',quiz);const out=$('#quiz-out');if(a.length<3){out.hidden=true;return}const score=a.reduce((s,i)=>s+(+i.value),0);out.hidden=false;out.querySelector('b').textContent=score>=5?'You sound like a strong candidate for implants.':score>=3?'Implants may work well for you. A consultation will confirm it.':'There are good options for you. We will compare implants, bridges and dentures at your consultation.'})}
+})();
