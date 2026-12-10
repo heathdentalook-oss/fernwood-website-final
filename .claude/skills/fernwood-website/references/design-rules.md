@@ -13,7 +13,7 @@ From Dr. Sam's design standard, Israa's two review rounds (25 and 27 Nov 2026), 
 - Every menu link opens its own page. Menu: About (About us, Our team, Careers), Services (grouped dropdown, every service), Emergency, New Patients, Insurance, CDCP, Contact. No "Hours" link.
 - Header and footer are identical on every page; the logo links home in both.
 - Top bar: address, email, Google rating, social icons. No phone number in the top bar.
-- Header: the phone number shows next to the icon at every desktop width (Marwan, Heath); the icon alone only below 820 px, where the phone bar has Call. The header row is wider than the page text and tightens below 1366 px so it fits; test 900 to 1920 px after any header change.
+- Header: the phone icon, the number and Request Appointment always show together, side by side, on every page and at every width (Marwan, Heath; Heath again 10 Dec: never hide the number or the icon). Desktop: one row. Below 720 px: logo and menu on top, the number and the button underneath. Ad pages do the same with their own button. Test 320 to 1920 px after any header change.
 - Dropdown menus have a hover bridge and stay open 350 ms after the pointer leaves (`site.js`), so slow or diagonal moves don't lose them; only one menu shows at a time.
 - Footer: Privacy Policy, Terms & Conditions, Accessibility, copyright. Social icons centred in their circles.
 - Small dots between "4.6 on Google", "Direct billing" and "CDCP accepted" in the hero.
@@ -32,7 +32,7 @@ From Dr. Sam's design standard, Israa's two review rounds (25 and 27 Nov 2026), 
 - Every form lands on a thank-you step or page so conversions can be counted.
 
 ## Homepage
-- Ad pages follow the website rules too (Heath, 10 Dec): "Request" wording on form buttons and headings ("Call to book" stays, a call really books); the phone header shows the number next to a small icon; Google rating, Direct billing and CDCP in the trust bar and rating line are links (new tab: Google reviews, insurance, CDCP); the open-now status links to the hours section; the three first-visit steps are links; on phones and tablets the photo sits above the text, never behind it.
+- Ad pages follow the website rules too (Heath, 10 Dec): "Request" wording on form buttons and headings ("Call to book" stays, a call really books); the header shows the icon, the number and the button together at every width; Google rating, Direct billing and CDCP in the trust bar and rating line are links (new tab: Google reviews, insurance, CDCP); the open-now status links to the hours section; the three first-visit steps are links; on phones and tablets the photo sits above the text, never behind it.
 - Photos with people: faces are never behind text or cut off (Heath, 9 Dec). Page headers: on desktop the photo sits right of the text and fades in from the navy; on phones it sits on top with the text below. Ad pages on desktop: the face photo top right, the call box or form below it. Pick photos where a face shows (no masked close-ups for headers); mirror a photo so the person faces into the page; set object-position on faces. Overlays over photos stay light (Fernwood: hero .80 to 0, page headers .60 to .20).
 - Hero: the person in the photo stays visible, not behind the text (mirror or crop the photo); overlay about 45% in the middle; headline up to 65 px.
 - No labels or extra photos laid over the clinic video.

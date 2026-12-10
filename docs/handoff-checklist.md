@@ -7,7 +7,7 @@ Heath built the pages. These are the pieces the team connects before and at laun
 | Task | Owner |
 |---|---|
 | SiteGround test site connected to this repo, serving `1-website/` (dentalookd10.sg-host.com, Israa, 30 Nov). At launch, point fernwoodfamilydentistry.ca at it | Qais, Israa |
-| Replace the demo forms with GHL forms or a GHL webhook: contact (`contact/`), booking request (`book/`), the ad lead forms (`1-website/lp/`, `lp/google/`, `lp/meta/`) and the "Text me" box in the call-or-text pop-up | Israa |
+| Replace the demo forms with GHL forms or a GHL webhook: contact (`contact/`), booking request (`book/`), the ad lead forms (`1-website/lp/`, `lp/google/`, `lp/meta/`) and the "Text us" form (name, mobile, reason) in the pop-up | Israa |
 | Careers form to Greenhouse (`careers/`) | Israa |
 | GHL booking form for Fernwood is "Contact us", ID `Z4gTnE9oYUdkN8NFCwj6` | Israa |
 | GHL workflows: missed-call text, form follow-up, reminders, review request (wording in `3-booking-and-messaging/`) | Israa |
@@ -51,3 +51,4 @@ Heath built the pages. These are the pieces the team connects before and at laun
 - All of Israa's notes from 25 and 27 Nov, Christine's photo request and Dr. Sam's 25 Nov notes are built in.
 - Ad pages brought in line with Marwan's review (10 Dec): "Request" wording, number in the phone header, clickable rating, billing, CDCP, open-now status and steps, and the photo above the text on phones.
 - "Text us" is a simple form everywhere (10 Dec): name, mobile number and the reason for the text. Connect it to GHL with the other forms; it pushes `text_request`.
+- Header (10 Dec): the phone icon, the number and Request Appointment show together on every page at every width, phones included.
