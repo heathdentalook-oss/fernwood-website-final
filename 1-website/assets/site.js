@@ -69,12 +69,23 @@ if(counters.length&&'IntersectionObserver' in window&&!reduce){
   counters.forEach(el=>prep.observe(el));
 }
 
-/* videos play only while visible; reduced motion shows a play button */
-const vids=$$('video[data-auto]');
-vids.forEach(v=>{v.muted=true;v.playsInline=true});
-if(reduce){vids.forEach(v=>{const p=v.parentElement;p.classList.add('rm');const b=p.querySelector('.vplay');b&&b.addEventListener('click',()=>{v.play();b.remove()})})}
-else if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(v.preload==='none')v.preload='auto';const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.25});vids.forEach(v=>vo.observe(v))}
-$$('[data-play]').forEach(b=>b.addEventListener('click',()=>{const v=document.getElementById(b.dataset.play);if(!v)return;if(v.paused){v.play();b.textContent='Pause'}else{v.pause();b.textContent='Play'}}));
+/* videos never autoplay (page speed: Nabeel and Israa, via Marwan 10 Dec). Each shows its poster and a play button;
+   the file only loads when someone presses play. Pressing the video again pauses it. */
+$$('video').forEach(v=>{v.muted=true;v.playsInline=true;v.autoplay=false;v.preload='none';
+  const p=v.parentElement;let b=p.querySelector(':scope>.vplay');
+  if(!b){b=document.createElement('button');b.type='button';b.className='vplay';b.setAttribute('aria-label','Play video');v.after(b)}
+  b.addEventListener('click',()=>{v.preload='auto';const pr=v.play();pr&&pr.catch(()=>{});p.classList.add('playing')});
+  v.addEventListener('click',()=>{if(!v.paused){v.pause();p.classList.toggle('playing',false);b.focus()}});
+  v.addEventListener('ended',()=>p.classList.toggle('playing',false))});
+
+/* photo pop-up: links marked data-lightbox open the picture larger (Marwan, 10 Dec) */
+const lbLinks=$$('a[data-lightbox]');
+if(lbLinks.length){const d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Photo');
+  d.innerHTML='<button class="x" type="button" aria-label="Close">×</button><img alt=""><p></p>';document.body.appendChild(d);
+  const im=d.querySelector('img'),cap=d.querySelector('p');
+  lbLinks.forEach(a=>a.addEventListener('click',ev=>{if(!d.showModal)return;ev.preventDefault();im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';cap.textContent=a.dataset.cap||'';d.showModal()}));
+  d.querySelector('.x').addEventListener('click',()=>d.close());
+  d.addEventListener('click',ev=>{if(ev.target===d)d.close()})}
 
 /* demo forms */
 $$('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const o=f.querySelector('.ok');if(o){o.hidden=false;o.focus&&o.focus()}if(window.dataLayer)dataLayer.push({event:'form_submit',form:f.dataset.demo})}));

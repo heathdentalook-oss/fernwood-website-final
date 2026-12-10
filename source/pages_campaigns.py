@@ -14,6 +14,19 @@ from content import OPEN
 from pages_ads import AD_CSS, adhead, adbar, trust, leadform, ad_steps
 from pages_services import vcard
 from pages_site import MAP_SVG
+import re
+
+
+def alternate(html_, white_first=False):
+    """Sections take turns, cream then white (Marwan, 10 Dec: one with a background, one without), whatever order a page uses."""
+    n = [0]
+    def fix(m):
+        cls = [c for c in m.group(1).split() if c != "white"]
+        if (n[0] % 2 == 1) != white_first:
+            cls.append("white")
+        n[0] += 1
+        return '<section class="' + " ".join(cls) + '"'
+    return re.sub(r'<section class="(sec(?: [^"]*)?)"', fix, html_)
 
 TEL, TELH = C["tel"], C["telh"]
 LATE = f"Open late {LATE_DAY}s until {LATE_CLOSE}"
@@ -144,7 +157,7 @@ def google_page(d):
             f'<p class="lead">{d["band_text"]}</p><div class="btns">{call("g-band", "Call " + TEL, "btn white")}{text("g-band", "btn glass")}</div></div>'
             f'<div class="mini"><div><span>Right now</span><b class="status" data-status>Open hours</b></div><div><span>Late hours</span><b>{LATE_DAY}s until {LATE_CLOSE}</b></div>'
             f'<div><span>New patients</span><b>Welcome, all ages</b></div><div><span>Insurance</span><b>Direct billing &amp; CDCP</b></div></div></div></section>')
-    body = hero + trust() + listsec + stepsec + team + reviews(white=True) + pay + formsec + faqsec + visit + band
+    body = hero + trust() + alternate(listsec + stepsec + team + reviews(white=True) + pay + formsec + faqsec + visit) + band
     return wrap(d["title"], d["desc"], body, "Call now", "google", True, d["faqs"])
 
 
@@ -325,7 +338,7 @@ def meta_page(d):
             f'<p class="lead">{d["band_text"]}</p><div class="btns">{to_form("m-band", d["cta"], "btn white")}{text("m-band", "btn glass")}</div></div>'
             f'<div class="mini"><div><span>Google rating</span><b>{C["rating"]} ★ from {C["nreviews"]} reviews</b></div><div><span>Late hours</span><b>{LATE_DAY}s until {LATE_CLOSE}</b></div>'
             f'<div><span>Insurance</span><b>Direct billing &amp; CDCP</b></div><div><span>Where</span><b>Glen Erin &amp; Dundas</b></div></div></div></section>')
-    body = hero + trust() + d["middle"] + why + reviews(white=True) + faqsec + band
+    body = hero + trust() + alternate(d["middle"] + why + reviews(white=True) + faqsec) + band
     return wrap(d["title"], d["desc"], body, d["cta"], "meta", False, d["faqs"])
 
 

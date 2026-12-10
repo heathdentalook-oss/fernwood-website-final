@@ -54,6 +54,23 @@ PROMOS = [
     dict(key="implants", text="New: dental implants at Fernwood, with a free consultation", href="service-dental-implants.html"),
 ]
 
+# ---- Services menu promo (Marwan, 10 Dec meeting): the picture, headline and button beside the services list in the menu.
+# For now it points to all services. To promote one service later (Invisalign, whitening...), change these lines only.
+MEGA_PROMO = dict(img="svc-checkups.jpg", eyebrow="15 services, one office", title="Care for every smile in the family",
+                  text="Checkups, kids, emergencies, implants and more.", href="services.html", cta="See all services")
+
+# ---- The team (Marwan, 10 Dec meeting): "Our team" lists everyone; every dentist also gets a page of their own
+# at our-team/<slug>/ with its own breadcrumbs, so the link can be shared on its own. To add a dentist, add one entry here.
+DENTISTS = [
+    dict(slug="dr-pedro", name="Dr. Pedro", role="Dentist", years="20+", photo="fw-team-dentist.jpg", poster="fw-dentist.jpg", video="fw-meet.mp4",
+         lead="More than 20 years of experience caring for families, from a child's first visit to replacing missing teeth.",
+         bio=["Patients say he takes the time to explain. You see your X-rays, hear every option and decide together.",
+              "He looks after the whole family at Fernwood: checkups and cleanings, children's visits, same-day emergencies, and crowns, bridges and implants."],
+         focus=["Family and children's dentistry", "Emergency care", "Crowns, bridges and implants", "Invisalign"],
+         todo="Bio to confirm with Dr. Pedro: training, languages, interests (Marwan to send more)"),
+]
+STAFF = [("fw-team-frontdesk.jpg", "Nancy", "Patient Care Coordinator"), ("fw-team-clinical.jpg", "Emily", "Registered Dental Hygienist")]
+
 REVIEWS = [("I called on a Tuesday morning with a cracked tooth and was seen the same day. Dr. Pedro showed me the X-ray and explained every option before doing anything.", "Daniel R."),
            ("Our whole family comes here now. The team is so patient with my two kids, and the late Tuesday appointments mean nobody misses school.", "Priya S."),
            ("I've been coming to this office since Dr. Shier's time. New name, the same warm welcome, and they bill my insurance directly. Couldn't be easier.", "Margaret L.")]

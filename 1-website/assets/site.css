@@ -628,3 +628,86 @@ a.chip:hover{background:var(--fern-tint)}
 .sheet .tx-done{background:var(--fern-tint);border-radius:16px;padding:16px;display:grid;gap:6px}
 .sheet .tx-done[hidden],.sheet .tx[hidden]{display:none}
 .sheet .num a{color:var(--navy);font-weight:700}
+
+/* ===== Marwan's review, 10 Dec meeting ===== */
+/* Menu: Services first, About near the end, then Contact; more room between items. When the header gets narrow,
+   the top-level Contact link hides (it is also inside the About menu), so the items never touch. */
+.nav{gap:4px}
+.nav>a,.nav .dd>button{padding:10px 12px}
+.nav a[aria-current="page"]::after,.nav .dd.cur>button::after{left:12px;right:12px}
+@container site (max-width:1500px){.nav{gap:2px}.nav>a,.nav .dd>button{padding:10px 9px}.nav a[aria-current="page"]::after,.nav .dd.cur>button::after{left:9px;right:9px}}
+@container site (max-width:1439px){.nav>a.ct{display:none}}
+@container site (max-width:1365px){.nav>a,.nav .dd>button{padding:10px 8px}.nav a[aria-current="page"]::after,.nav .dd.cur>button::after{left:8px;right:8px}}
+/* every clickable thing in the header has a hover state */
+.head .brand b{transition:color .15s}.head .brand:hover b{color:var(--fern-dark)}
+.head .tel{border-radius:10px;transition:background .15s,color .15s}
+.head .tel:hover{color:var(--fern-dark)}.head .tel:hover .t{text-decoration:underline;text-underline-offset:3px}
+@container site (min-width:1366px){.head .tel{padding:8px 10px}.head .tel:hover{background:var(--fern-tint)}.head .tel:hover .t{text-decoration:none}}
+.nav .dd>button,.nav>a{transition:background .15s,color .15s}
+/* Services menu: the list plus a picture, a headline and a button (content.MEGA_PROMO) */
+.head .w{position:relative}
+.nav .dd.dd-svc{position:static}
+.nav .dd.dd-svc .mega{left:50%;transform:translateX(-50%);top:calc(100% - 4px);width:min(1120px,calc(100cqi - 32px));grid-template-columns:1fr 268px;gap:18px;padding:18px}
+.nav .dd.dd-svc .menu::before{top:-18px;height:18px}
+.mega .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;align-content:start}
+.menu a.mpromo{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--navy);color:#fff;padding:0;text-decoration:none}
+.menu a.mpromo:hover{background:var(--navy)}
+.mpromo img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block;transition:transform .35s}
+.mpromo:hover img{transform:scale(1.04)}
+.mpromo .mp-t{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px;position:relative;background:var(--navy)}
+.menu a.mpromo small{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mpromo b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;color:#fff}
+.mpromo .mp-t>span{font-size:14px;color:#D5DEEE}
+.mpromo .mp-t>span.mp-go{align-self:flex-start;margin-top:8px;background:var(--orange);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;transition:background .15s}
+.mpromo:hover .mp-go{background:var(--orange-dark)}
+@container site (max-width:1260px){.nav>a,.nav .dd>button{padding:10px 7px}.nav a[aria-current="page"]::after,.nav .dd.cur>button::after{left:7px;right:7px}}
+@container site (max-width:1300px){.nav .dd.dd-svc .mega{grid-template-columns:1fr 220px}.mpromo b{font-size:19px}}
+/* open-now dot: always a full circle; green with a soft ring when open, grey when closed */
+.status{align-items:center}
+.status::before{flex:none;width:10px;height:10px;border-radius:50%}
+.status.open::before{background:#1FA463;box-shadow:0 0 0 4px rgba(31,164,99,.2)}
+/* button text never changes colour or gets underlined on hover (the info strip button went navy) */
+a.btn:hover{text-decoration:none}
+.info .cell a.btn,.info .cell a.btn:hover{color:#fff;text-decoration:none}
+/* home stats: the Google rating scrolls to the reviews */
+.stats>a{color:inherit;text-decoration:none}
+.stats>a>span{font-size:16px;color:#E4EAF5}
+.stats>a:hover>span{text-decoration:underline;text-underline-offset:3px}
+/* videos never autoplay (page speed, Nabeel and Israa): poster, a play button, the file loads on click */
+.vplay{display:block;width:64px;height:64px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(11,36,80,.32);transition:transform .2s,background .2s;z-index:3}
+.vplay::before{left:26px;top:20px;border-left:18px solid var(--orange);border-block:12px solid transparent}
+.vplay:hover{transform:scale(1.08);background:#fff}
+.vplay:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.playing>.vplay{display:none}
+.playing video{cursor:pointer}
+/* office photos open larger in a pop-up */
+.card.zoom{cursor:zoom-in}
+.card.zoom .zi{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--navy);box-shadow:0 4px 12px rgba(11,36,80,.2);transition:transform .2s}
+.card.zoom .zi svg{width:16px;height:16px}
+.card.zoom img{transition:transform .35s}
+.card.zoom:hover .zi{transform:scale(1.1)}.card.zoom:hover img{transform:scale(1.04)}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,92vw);overflow:visible}
+dialog.lb::backdrop{background:rgba(6,18,40,.84)}
+dialog.lb img{display:block;max-width:100%;max-height:80vh;border-radius:16px;margin:auto}
+dialog.lb p{color:#fff;text-align:center;margin:12px 0 0;font-weight:600;font-family:Inter,system-ui,sans-serif}
+dialog.lb .x{position:absolute;right:-8px;top:-8px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#0B2450;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* the 40 years badge sits bottom left, away from the Request Appointment button */
+.collage .badge{left:-10px;right:auto;bottom:20px}
+/* services page: one section per group, alternating backgrounds */
+.sec.cats .cat{border-top:0;padding-block:0}
+/* our team: a list of dentists, each with a page of their own */
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,600px));justify-content:center;gap:20px;width:100%;text-align:left}
+.doc-card{display:grid;grid-template-columns:220px 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--navy);box-shadow:0 10px 28px rgba(11,36,80,.08);transition:transform .2s,box-shadow .2s}
+.doc-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(11,36,80,.14)}
+.doc-card .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;min-height:250px}
+.doc-card .txt{padding:22px 24px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.doc-card small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fern)}
+.doc-card b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.doc-card .txt>span{color:var(--body);font-size:16px}
+.doc-card .txt>span.go2{color:var(--fern);font-weight:700;margin-top:6px}
+.doc-card:hover .go2{text-decoration:underline}
+@container site (max-width:560px){.doc-card{grid-template-columns:1fr}.doc-card .pic img{aspect-ratio:4/3;min-height:0}}
+.person.link{display:block;text-decoration:none;color:inherit}
+.person img{transition:transform .35s}.person.link:hover img{transform:scale(1.04)}
+.person.link:hover .name span{color:var(--fern)}
+.person a.name{color:var(--navy);text-decoration:none}.person a.name:hover b{text-decoration:underline}

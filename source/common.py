@@ -1,7 +1,7 @@
 import html, json, urllib.parse, os
 PROD = os.environ.get("FW_PROD", "1") == "1"   # clean build for publishing: no review bar, no build notes
 CLAUDE_META = "" if PROD else '<meta name="claude:viewport-fit-sides" content="cover">'
-from content import CLINIC as C, HOURS, CTA, PROMOS, CATS, SERVICES, SVC, href, REVIEWS, SAMPLE_NOTE
+from content import CLINIC as C, HOURS, CTA, PROMOS, CATS, SERVICES, SVC, href, REVIEWS, SAMPLE_NOTE, MEGA_PROMO, DENTISTS, STAFF
 from content import (LATE_DAY, LATE_CLOSE, LATE_HOURS, USUAL_DAYS, USUAL_HOURS, CLOSED_DAYS, HOURS_SHORT, HOURS_SENTENCE,
                      HOURS_JS, LATE_JS, SCHEMA_HOURS, USUAL_ABBR, CLOSED_ABBR)
 SMS_CONSENT = ('By sending, you agree to get texts from Fernwood about your request. Msg &amp; data rates may apply. '
@@ -14,6 +14,7 @@ FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=D
 
 def ic(name, cls=""):
     P = {
+     "expand": '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
      "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
      "msg": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
      "pin": '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
@@ -68,24 +69,32 @@ def mega():
     for key, title, _ in CATS:
         items = "".join(f'<a href="{href(s["slug"])}">{e(s["name"])}</a>' for s in SERVICES if s["cat"] == key)
         cols += f'<div class="col"><h4>{e(title)}</h4>{items}</div>'
-    return (f'<div class="menu mega">{cols}<div class="all"><a href="services.html">See all services →</a>'
-            f'<span class="promo"><b>50% off GLO whitening</b> until Dec 31</span></div></div>')
+    P = MEGA_PROMO   # Marwan, 10 Dec: a picture with a headline and a button beside the list (content.py)
+    promo = (f'<a class="mpromo" href="{P["href"]}" data-cta="menu-promo" data-loc="menu"><img src="media/{P["img"]}" alt="" loading="lazy">'
+             f'<span class="mp-t"><small>{e(P["eyebrow"])}</small><b>{e(P["title"])}</b><span>{e(P["text"])}</span><span class="mp-go">{e(P["cta"])} →</span></span></a>')
+    return (f'<div class="menu mega"><div class="cols">{cols}<div class="all"><a href="services.html">See all services →</a>'
+            f'<span class="promo"><b>50% off GLO whitening</b> until Dec 31</span></div></div>{promo}</div>')
 
 def header(cur=""):
     def a(h, t, key, cls=""):
         return f'<a href="{h}"{" aria-current=page" if cur == key else ""}{f" class={cls}" if cls else ""}>{t}</a>'
+    # Menu order (Marwan, 10 Dec meeting): Services first, About near the end, then Contact. Contact also sits inside
+    # the About menu, so when the header gets narrow the top-level Contact link hides and nothing is lost.
+    about_cur = cur in ("about", "team", "careers", "contact")
     nav = (f'<nav class="nav" aria-label="Main">'
-           f'<div class="dd{" cur" if cur in ("about", "team", "careers") else ""}"><button aria-expanded="false" aria-haspopup="true">About {ic("down")}</button>'
-           f'<div class="menu"><a href="about.html">About us<small>Our story and our office</small></a><a href="team.html">Our team<small>Meet the people who care for you</small></a><a href="careers.html">Careers<small>Join the Fernwood team</small></a></div></div>'
-           f'<div class="dd{" cur" if cur == "services" else ""}"><button aria-expanded="false" aria-haspopup="true">Services {ic("down")}</button>{mega()}</div>'
+           f'<div class="dd dd-svc{" cur" if cur == "services" else ""}"><button aria-expanded="false" aria-haspopup="true">Services {ic("down")}</button>{mega()}</div>'
            + a("emergency.html", "Emergency", "emergency", "emerg") + a("new-patients.html", "New Patients", "new") + a("insurance.html", "Insurance", "insurance")
-           + a("cdcp.html", "CDCP", "cdcp") + a("contact.html", "Contact", "contact") + '</nav>')
+           + a("cdcp.html", "CDCP", "cdcp")
+           + f'<div class="dd{" cur" if about_cur else ""}"><button aria-expanded="false" aria-haspopup="true">About {ic("down")}</button>'
+           f'<div class="menu"><a href="about.html">About us<small>Our story and our office</small></a><a href="team.html">Our team<small>Meet the people who care for you</small></a>'
+           f'<a href="careers.html">Careers<small>Join the Fernwood team</small></a><a href="contact.html">Contact us<small>Call, text, email or visit</small></a></div></div>'
+           + a("contact.html", "Contact", "contact", "ct") + '</nav>')
     groups = ""
     for key, title, _ in CATS:
         groups += f'<h5>{e(title)}</h5>' + "".join(f'<a href="{href(s["slug"])}">{e(s["name"])}</a>' for s in SERVICES if s["cat"] == key)
-    mnav = (f'<div class="mnav" id="mnav"><details><summary>About</summary><a href="about.html">About us</a><a href="team.html">Our team</a><a href="careers.html">Careers</a></details>'
-            f'<details><summary>Services</summary>{groups}<a href="services.html"><b>See all services →</b></a></details>'
-            f'<a href="emergency.html">Emergency</a><a href="new-patients.html">New Patients</a><a href="insurance.html">Insurance</a><a href="cdcp.html">CDCP</a><a href="contact.html">Contact</a>'
+    mnav = (f'<div class="mnav" id="mnav"><details><summary>Services</summary>{groups}<a href="services.html"><b>See all services →</b></a></details>'
+            f'<a href="emergency.html">Emergency</a><a href="new-patients.html">New Patients</a><a href="insurance.html">Insurance</a><a href="cdcp.html">CDCP</a>'
+            f'<details><summary>About</summary><a href="about.html">About us</a><a href="team.html">Our team</a><a href="careers.html">Careers</a></details><a href="contact.html">Contact</a>'
             f'<div class="btns"><a class="btn line" href="tel:{C["telh"]}" data-cta="call" data-loc="menu">{ic("phone")}Call {C["tel"]}</a><a class="btn go" href="book.html" data-cta="book" data-loc="menu">{CTA}</a></div></div>')
     return (f'<header class="head"><div class="w"><a class="brand" href="home.html" aria-label="Fernwood Family Dentistry, home">'
             f'<img class="mark" src="media/fw-logo.png" alt="" width="72" height="58"><span><b>Fernwood Family<br>Dentistry</b><small>{C["formerly"]}</small></span></a>'

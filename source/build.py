@@ -21,6 +21,7 @@ pages = {
     "ad-emergency.html": AD.ad_emergency(), "ad-whitening.html": AD.ad_whitening(), "ad-implants.html": AD.ad_implants(),
     "ad-new-patients.html": AD.ad_newpatients(), "ad-thanks.html": AD.ad_thanks(),
 }
+pages.update(S.all_dentists())   # one page per dentist: our-team/<slug>/ (content.DENTISTS)
 pages.update(SV.all_services())   # 15 service pages, including emergency.html
 pages.update(CP.all_campaign_pages())   # Google Ads (g-*) and Meta (m-*) pages for lp/google/ and lp/meta/
 for name, html_ in pages.items():

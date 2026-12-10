@@ -14,7 +14,7 @@ def svc_schema(s, faqs):
                 {"@type": "ListItem", "position": 3, "name": s["name"]}]}]
 
 def vcard(v, cap_b, cap):
-    return (f'<div class="vcard" style="justify-self:center"><video data-auto muted loop playsinline preload="none" poster="media/{v}.jpg"><source src="media/{v}.mp4" type="video/mp4"></video>'
+    return (f'<div class="vcard" style="justify-self:center"><video muted loop playsinline preload="none" poster="media/{v}.jpg"><source src="media/{v}.mp4" type="video/mp4"></video>'
             f'<button class="vplay" aria-label="Play video"></button><div class="cap"><b>{cap_b}</b>{cap}</div></div>')
 
 def related(slugs):
@@ -39,7 +39,7 @@ def standard(s):
              f'<div class="btns"><a class="btn go" href="book.html" data-cta="book" data-loc="svc-mid">{CTA}</a><button class="btn line" data-contact="text" data-loc="svc-mid">{ic("msg")}Ask a question</button></div></div></div></section>')
     body += (f'<section class="sec white"><div class="w split top"><div class="stack"><span class="eyebrow">Questions</span><h2>{e(s["name"])} <em>FAQ</em></h2><p>Still wondering? Text us. We reply in minutes.</p></div>{faq(s["faq"])}</div></section>')
     body += ask_block(s["name"][0].lower() + s["name"][1:], s["slug"])
-    body += f'<section class="sec tight"><div class="w stack"><span class="eyebrow">Related services</span>{related(s["related"])}</div></section>'
+    body += f'<section class="sec tight white"><div class="w stack"><span class="eyebrow">Related services</span>{related(s["related"])}</div></section>'
     body += ready(loc=f"svc-{s['slug']}")
     title = f'{s["name"]} in Mississauga | Fernwood Family Dentistry'
     return page(title, f'{s["lead"]} Fernwood Family Dentistry, Glen Erin & Dundas, Mississauga.', body, "services", "services", f"services/{s['slug']}/", svc_schema(s, s["faq"]))
@@ -151,7 +151,7 @@ def whitening():
     tooth = '<svg viewBox="0 0 90 110" aria-hidden="true"><path id="tooth-fill" fill="#D9C08A" stroke="#C9B48A" stroke-width="2" d="M45 12C33 2 12 2 8 20c-4 17 4 32 8 44 4 13 4 40 14 40 9 0 7-28 15-28s6 28 15 28c10 0 10-27 14-40 4-12 12-27 8-44C78 2 57 2 45 12z"/></svg>'
     shade_cols = ['#D9C08A', '#DEC796', '#E2CEA2', '#E6D4AE', '#EADBBA', '#EEE1C6', '#F1E7D1', '#F4ECDB', '#F7F1E6', '#FAF6EF']
     body = phero("Cosmetic · GLO whitening", "A brighter smile, <em>for half the price</em>", "Professional GLO whitening at Fernwood is 50% off until December 31. Safe, supervised and faster than store-bought kits.", crumbs(s), img="svc-teeth-whitening.jpg", pos="50% 40%")
-    body += (f'<section class="sec tight"><div class="w"><div class="offer"><div class="stack s12"><span class="eyebrow" style="color:#FFC94D">Holiday offer · ends Dec 31</span><h2>50% off GLO teeth whitening</h2>'
+    body += (f'<section class="sec tight white"><div class="w"><div class="offer"><div class="stack s12"><span class="eyebrow" style="color:#FFC94D">Holiday offer · ends Dec 31</span><h2>50% off GLO teeth whitening</h2>'
              f'<p>New and existing patients. One treatment per patient, booked by December 31. Not combined with other offers. {note("Drafted from best-practice whitening offers: in-chair GLO plus take-home kit, one per patient. Clinic to confirm before launch.")}</p><div class="count" data-until="2026-12-31T23:59:00-05:00" aria-label="Time left in the offer"><div><b>--</b><span>days</span></div><div><b>--</b><span>hours</span></div><div><b>--</b><span>min</span></div></div>'
              f'<div class="btns"><a class="btn go" href="book.html#whitening" data-cta="book" data-loc="whiten-offer">Claim 50% off</a></div></div><div class="big">50%</div></div></div></section>')
     body += (f'<section class="sec"><div class="w split"><div class="stack prose"><span class="eyebrow">Why teeth darken</span><h2>Coffee, tea, time. <em>It happens to everyone</em></h2>'
@@ -178,7 +178,7 @@ def whitening():
             ("Who can get the 50% off?", "New and existing patients. Book your treatment by December 31, 2026. One treatment per patient, not combined with other offers.")]
     body += f'<section class="sec white"><div class="w split top"><div class="stack"><span class="eyebrow">Questions</span><h2>Whitening <em>FAQ</em></h2></div>{faq(faqs)}</div></section>'
     body += ask_block("teeth whitening", "whitening")
-    body += f'<section class="sec tight"><div class="w stack"><span class="eyebrow">Related services</span>{related(["veneers", "invisalign", "checkups-and-cleanings"])}</div></section>'
+    body += f'<section class="sec tight white"><div class="w stack"><span class="eyebrow">Related services</span>{related(["veneers", "invisalign", "checkups-and-cleanings"])}</div></section>'
     body += ready("Claim your <em>50% off</em>", "Book your GLO whitening before December 31.", "whiten-ready", "whitening")
     return page("GLO Teeth Whitening in Mississauga | 50% Off | Fernwood Family Dentistry", "Professional GLO teeth whitening at Fernwood Family Dentistry, Mississauga. 50% off until December 31.", body, "services", "services", "services/teeth-whitening/", svc_schema(s, faqs))
 
@@ -203,7 +203,7 @@ def checkups():
             ("Can I book my kids at the same time?", "Yes. We can book back-to-back visits for the family."), ("I haven't been in years. Is that OK?", "Absolutely. No judgement. We start where you are.")]
     body += f'<section class="sec white"><div class="w split top"><div class="stack"><span class="eyebrow">Questions</span><h2>Checkup <em>FAQ</em></h2></div>{faq(faqs)}</div></section>'
     body += ask_block("checkups and cleanings", "checkups")
-    body += f'<section class="sec tight"><div class="w stack"><span class="eyebrow">Related services</span>{related(["childrens-dentistry", "oral-cancer-screening", "dental-fillings"])}</div></section>' + ready(loc="checkup-ready", service="checkup")
+    body += f'<section class="sec tight white"><div class="w stack"><span class="eyebrow">Related services</span>{related(["childrens-dentistry", "oral-cancer-screening", "dental-fillings"])}</div></section>' + ready(loc="checkup-ready", service="checkup")
     return page("Dental Checkups & Cleanings in Mississauga | Fernwood Family Dentistry", "What happens at a dental checkup and cleaning at Fernwood Family Dentistry, Mississauga. About an hour, billed directly to insurance and CDCP.",
                 body, "services", "services", "services/checkups-and-cleanings/", svc_schema(s, faqs))
 
@@ -219,7 +219,7 @@ def children():
     body += (f'<section class="sec"><div class="w stack center"><span class="eyebrow">Age by age</span><h2>What your child needs, <em>and when</em></h2>'
              f'<div class="age" style="width:100%;text-align:left">' + "".join(f'<div><span class="yr">{a}</span><b>{t}</b><ul>' + "".join(f'<li>{x}</li>' for x in l) + '</ul></div>' for a, t, l in ages) +
              f'</div><p class="muted" style="font-size:15px">The Canadian Dental Association recommends a first visit within six months of the first tooth, or by age one.</p></div></section>')
-    body += (f'<section class="sec white"><div class="w split"><div class="vcard" style="justify-self:center;aspect-ratio:4/5"><video data-auto muted loop playsinline preload="none" poster="media/kids.jpg"><source src="media/kids.mp4" type="video/mp4"></video><button class="vplay" aria-label="Play video"></button><div class="cap"><b>Fun, not scary</b>Stock footage for now</div></div>'
+    body += (f'<section class="sec white"><div class="w split"><div class="vcard" style="justify-self:center;aspect-ratio:4/5"><video muted loop playsinline preload="none" poster="media/kids.jpg"><source src="media/kids.mp4" type="video/mp4"></video><button class="vplay" aria-label="Play video"></button><div class="cap"><b>Fun, not scary</b>Stock footage for now</div></div>'
              f'<div class="stack"><span class="eyebrow">For parents</span><h2>Tips for a <em>great first visit</em></h2><ul class="checks one"><li>Book a morning visit, when kids are fresh</li><li>Use happy words. Skip "hurt" and "needle"</li><li>Bring a favourite toy or blanket</li><li>Sit with them in the chair if they like</li><li>Come together. Book back-to-back family visits</li></ul>'
              f'<div class="btns"><a class="btn go" href="book.html#kids" data-cta="book" data-loc="kids-tips">{CTA}</a></div></div></div></section>')
     body += (f'<section class="sec"><div class="w split top"><div class="card pad"><span class="eyebrow">What\'s included</span><ul class="checks one" style="font-weight:500"><li>Gentle exam and count of teeth</li><li>Cleaning and fluoride</li><li>Sealants when molars come in</li><li>Growth and bite check</li><li>Brushing tips for parents</li></ul></div>'
@@ -228,7 +228,7 @@ def children():
             ("Do you see teenagers?", "Yes, all ages, including teens and the whole family."), ("Is CDCP accepted for children?", "Yes. Eligible children under 18 can be covered.")]
     body += f'<section class="sec white"><div class="w split top"><div class="stack"><span class="eyebrow">Questions</span><h2>Parents\' <em>FAQ</em></h2></div>{faq(faqs)}</div></section>'
     body += ask_block("children's dentistry", "children")
-    body += f'<section class="sec tight"><div class="w stack"><span class="eyebrow">Related services</span>{related(["dental-sealants", "checkups-and-cleanings", "invisalign"])}</div></section>' + ready(loc="kids-ready", service="kids")
+    body += f'<section class="sec tight white"><div class="w stack"><span class="eyebrow">Related services</span>{related(["dental-sealants", "checkups-and-cleanings", "invisalign"])}</div></section>' + ready(loc="kids-ready", service="kids")
     return page("Children's Dentist in Mississauga | Fernwood Family Dentistry", "Gentle children's dentistry in Mississauga. First visit by age one, sealants, fluoride and tips for parents. CDCP accepted.", body, "services", "services", "services/childrens-dentistry/", svc_schema(s, faqs))
 
 # ---------- flagship 6: Invisalign, a journey by weeks ----------
@@ -254,7 +254,7 @@ def invisalign():
             ("Can teens use Invisalign?", "Yes. Teens and adults both do well with it."), ("Can I eat with aligners in?", "Take them out to eat and drink anything but water, then brush and put them back.")]
     body += f'<section class="sec white"><div class="w split top"><div class="stack"><span class="eyebrow">Questions</span><h2>Invisalign <em>FAQ</em></h2></div>{faq(faqs)}</div></section>'
     body += ask_block("Invisalign", "invisalign")
-    body += f'<section class="sec tight"><div class="w stack"><span class="eyebrow">Related services</span>{related(["teeth-whitening", "veneers", "checkups-and-cleanings"])}</div></section>' + ready("See your new smile <em>first</em>", "Book an Invisalign consultation and 3D scan.", "inv-ready", "invisalign")
+    body += f'<section class="sec tight white"><div class="w stack"><span class="eyebrow">Related services</span>{related(["teeth-whitening", "veneers", "checkups-and-cleanings"])}</div></section>' + ready("See your new smile <em>first</em>", "Book an Invisalign consultation and 3D scan.", "inv-ready", "invisalign")
     return page("Invisalign in Mississauga | Fernwood Family Dentistry", "Invisalign clear aligners for teens and adults at Fernwood Family Dentistry, Mississauga. Consultation, 3D scan and treatment preview.", body, "services", "services", "services/invisalign/", svc_schema(s, faqs))
 
 FLAG = {"emergency": emergency, "dental-implants": implants, "teeth-whitening": whitening, "checkups-and-cleanings": checkups, "childrens-dentistry": children, "invisalign": invisalign}
