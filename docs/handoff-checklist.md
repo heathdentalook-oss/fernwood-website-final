@@ -52,3 +52,4 @@ Heath built the pages. These are the pieces the team connects before and at laun
 - Ad pages brought in line with Marwan's review (10 Dec): "Request" wording, number in the phone header, clickable rating, billing, CDCP, open-now status and steps, and the photo above the text on phones.
 - "Text us" is a simple form everywhere (10 Dec): name, mobile number and the reason for the text. Connect it to GHL with the other forms; it pushes `text_request`.
 - Header (10 Dec): the phone icon, the number and Request Appointment show together on every page at every width, phones included.
+- Footer logo (10 Dec): Jesse's white Fernwood logo (`media/fw-logo-white.png`, from his Slack files `Fernwood_Family_Dentistry_Logo-no_tag-White`), straight on the navy footer with no white box.

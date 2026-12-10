@@ -103,7 +103,7 @@ def hours_table(compact=False):
 
 def footer():
     return (f'<footer class="foot"><div class="w"><div class="cols">'
-            f'<div><a class="logo-link" href="home.html" aria-label="Fernwood Family Dentistry, home"><img src="media/fw-logo-full.png" alt="Fernwood Family Dentistry: 40 years serving our community" loading="lazy"></a>'
+            f'<div><a class="logo-link" href="home.html" aria-label="Fernwood Family Dentistry, home"><img src="media/fw-logo-white.png" alt="Fernwood Family Dentistry: 40 years serving our community" width="180" height="159" loading="lazy"></a>'
             f'<div class="contact"><a href="{C["maps"]}" target="_blank" rel="noopener">{ic("pin")}<span>{e(C["street"])}<br>{e(C["city"])}, {C["prov"]} {C["postal"]}</span></a>'
             f'<a href="tel:{C["telh"]}" data-cta="call" data-loc="footer">{ic("phone")}{C["tel"]}</a>'
             f'<a href="mailto:{C["email"]}">{ic("mail")}{C["email"]}</a></div><div style="margin-top:14px">{social()}</div></div>'

@@ -428,8 +428,9 @@ table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
 .foot a{color:#C9D3E6;text-decoration:none}
 .foot a:hover{color:#fff;text-decoration:underline}
 .foot ul{list-style:none;padding:0;display:grid;gap:6px}
-.foot .logo-link{display:inline-block;background:#fff;border-radius:16px;padding:10px;margin-bottom:14px}
-.foot .logo-link img{width:150px;height:auto}
+/* footer logo: Jesse's white Fernwood logo straight on the navy (10 Dec) */
+.foot .logo-link{display:inline-block;border-radius:10px;margin-bottom:18px}
+.foot .logo-link img{display:block;width:180px;height:auto}
 .foot .contact{display:grid;gap:8px}
 .foot .contact a,.foot .contact button{display:inline-flex;gap:10px;align-items:flex-start;color:#fff;background:none;border:0;font:inherit;padding:0;cursor:pointer;text-align:left}
 .foot .contact a:hover,.foot .contact button:hover{text-decoration:underline}
