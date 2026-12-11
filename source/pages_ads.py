@@ -45,6 +45,8 @@ AD_CSS = '''<style>
 @container site (max-width:620px){.adhero>img{height:200px}.adhero::after{background:linear-gradient(180deg,rgba(11,36,80,0) 0,rgba(11,36,80,0) 120px,var(--navy) 200px)}.adhero.red::after{background:linear-gradient(180deg,rgba(90,31,20,0) 0,rgba(90,31,20,0) 120px,#5A1F14 200px)}.adhero .w{padding-top:4px}}
 @container site (max-width:420px){.adhead .w{padding-inline:14px}.adhead .tel{font-size:15px;gap:6px}.adhead .tel svg{width:19px;height:19px}.adhead .btn{padding:8px 14px;font-size:14.5px}}
 @container site (max-width:385px){.adhead .tel{font-size:14px;gap:5px}.adhead .tel svg{width:18px;height:18px}.adhead .btn{padding:8px 10px;font-size:13.5px}}@container site (max-width:350px){.adhead .w{padding-inline:10px;column-gap:6px}.adhead .tel{font-size:13.5px}.adhead .tel svg{width:17px;height:17px}.adhead .btn{padding:8px 9px;font-size:13px}}
+/* phones: the sticky bar at the bottom holds Call and the main button, so the header is just the logo (Marwan, 10 Dec) */
+@container site (max-width:620px){.adhead .w>.tel,.adhead .w>.btn{display:none}}
 .trust a{color:inherit;text-decoration:none;border-radius:12px}.trust a:hover b,.trust a:focus-visible b{text-decoration:underline}
 .stl{display:block;text-decoration:none;color:inherit}.stl:hover .status{text-decoration:underline}#visit{scroll-margin-top:80px}
 </style>'''

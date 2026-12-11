@@ -711,3 +711,23 @@ dialog.lb .x{position:absolute;right:-8px;top:-8px;width:42px;height:42px;border
 .person img{transition:transform .35s}.person.link:hover img{transform:scale(1.04)}
 .person.link:hover .name span{color:var(--fern)}
 .person a.name{color:var(--navy);text-decoration:none}.person a.name:hover b{text-decoration:underline}
+/* ===== Marwan, 11 Dec (Slack) ===== */
+/* More room between menu items, and a clear gap between the menu and the phone number. The header gets a little wider
+   on big screens; the top-level Contact link (also inside About) shows only when there is room for it. */
+.head .w{max-width:1560px}
+.nav{--np:15px;gap:4px;margin-right:28px}
+.nav>a,.nav .dd>button{padding:10px var(--np)}
+.nav a[aria-current="page"]::after,.nav .dd.cur>button::after{left:var(--np);right:var(--np)}
+@container site (max-width:1519px){.nav>a.ct{display:none}.nav{--np:14px}}
+@container site (max-width:1439px){.nav{--np:13px}}
+@container site (max-width:1365px){.nav{--np:12px;margin-right:22px}}
+@container site (max-width:1279px){.nav{--np:10px;margin-right:16px}.head .brand .mark{height:48px;width:auto}.head .brand b{font-size:18px}}
+/* Phones: the bottom bar already holds Call, Text and Request Appointment, so the header is just the logo and the menu
+   button (Marwan, 10 Dec). Between 621 and 720 px there is no bottom bar, so the header keeps the number and the button. */
+@container site (max-width:620px){.head .w>.tel,.head .w>a.btn{display:none}.head .w{padding-block:8px}}
+/* Open-now bubble (Marwan, 11 Dec): the green dot with a soft ring, the same everywhere. It lines up with the first
+   line when the text wraps, and on dark or green backgrounds it turns a brighter green with a light ring so it still shows. */
+.status{align-items:flex-start}
+.status::before{margin-top:.42em;margin-top:calc(.5lh - 5px)}
+.foot .status.open::before,.mini .status.open::before,.status[style*="color:#fff"].open::before{background:#4ADE80;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+.foot .status::before,.mini .status::before,.status[style*="color:#fff"]::before{background:#B7C0CE}
