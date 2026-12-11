@@ -1,6 +1,8 @@
-# Fernwood Family Dentistry website: final files (updated 10 December 2026)
+# Fernwood Family Dentistry website: final files (updated 11 December 2026)
 
-This is the finished Fernwood website, ready for the developer.
+This is the finished Fernwood website, ready for the developer. It includes every change from Marwan's 10 December review and his Slack notes of 10 and 11 December.
+
+**Download everything:** [fernwood-website-final.zip](https://github.com/heathdentalook-oss/fernwood-website-final/archive/refs/heads/main.zip)
 
 - **`1-website/`** is the whole site, ready to upload to the web host as it is. The Google and Meta ad pages are in `1-website/lp/`.
 - **`3-booking-and-messaging/`** has the text assistant script, the SMS templates and the booking flow for Go High Level.
